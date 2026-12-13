@@ -1,0 +1,34 @@
+name: Unzip addons
+
+on:
+  push:
+    paths:
+      - "addons.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract addons.zip and remove archive
+        run: |
+          if [ -f addons.zip ]; then
+            unzip -o addons.zip
+            rm addons.zip
+          fi
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@https://github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract addons.zip"
+            git push
+          fi
+          
