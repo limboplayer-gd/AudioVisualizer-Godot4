@@ -1,0 +1,15 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+/demo/
+
+# Android / editor leftovers
+.nomedia
+*.translation
+export_presets.cfg
+
+# Exclude root project files (addon-only repository)
+/project.godot
+/default_bus_layout.tres
+/icon.svg
+/icon.svg.import

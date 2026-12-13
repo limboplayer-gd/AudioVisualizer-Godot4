@@ -1,0 +1,7 @@
+# Normalize EOL for all files that Git considers text files.
+* text=auto eol=lf
+
+# Exclude repository metadata from release archives
+/.gitignore export-ignore
+/.gitattributes export-ignore
+/.editorconfig export-ignore
